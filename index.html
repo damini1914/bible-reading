@@ -29,7 +29,9 @@ header{background:var(--wine);color:var(--wineInk);padding:18px 0 26px}
 @media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}}
 .label{font-size:17px;opacity:.8}
 .today-box{background:#26498a;color:#fff;border-radius:18px;padding:18px 20px}
-.today-box .prog{background:rgba(255,255,255,.25)}
+.rate{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-size:17px}
+.rate b{font-size:24px}
+.today-box .prog{height:12px;background:rgba(255,255,255,.25)}
 .today-box .prog i{background:#fff}
 .today-box h1 a{text-decoration-color:rgba(255,255,255,.6)}
 h1 a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:rgba(243,207,134,.7)}
@@ -141,8 +143,9 @@ footer{color:var(--mute);font-size:17px;padding:24px 0 40px}
     <div class="label" id="rangeLabel">오늘 읽을 범위</div>
     <h1><a id="chapter" href="https://wol.jw.org/ko/wol/b/r8/lp-ko/nwtsty/46/6#study=discover" target="_blank" rel="noopener">고린도전서 6장</a></h1>
     <div class="sub" style="margin-bottom:6px">장 이름을 누르면 성경 본문이 열려요</div>
-    <div class="sub" id="progText"></div>
+    <div class="rate"><span>성서 통독률</span><b id="progPct"></b></div>
     <div class="prog"><i id="progBar" style="width:0"></i></div>
+    <div class="sub" id="progText"></div>
    </div>
    <div>
    <div class="who-box">
@@ -203,6 +206,8 @@ const BOOKS=[["창세기",50],["출애굽기",40],["레위기",27],["민수기",
 const CUM=[];let TOTAL=0;for(const [,n] of BOOKS){CUM.push(TOTAL);TOTAL+=n}
 // 읽기 계획: 이 날짜에 이 장을 읽고, 하루 한 장씩 이어져요.
 let plan={start:"2026-12-12",book:45,ch:6};
+// 통독 시작점: 마태복음 1장부터 읽기 시작했어요.
+const READ_START=CUM[39];
 // 녹음 순서: 이 날짜부터 한 사람씩 돌아가요.
 const ROT_START="2026-12-12";
 const ROTATION=["고아라","고신우","김효린","김다미","김선민","고은우"];
@@ -247,8 +252,10 @@ function renderHeader(){
  $("rangeLabel").textContent=isToday?"오늘 읽을 범위":(sel<t?"이날 읽은 범위":"이날 읽을 범위");
  $("chapter").textContent=chText(c);
  $("chapter").href=`https://wol.jw.org/ko/wol/b/r8/lp-ko/nwtsty/${c.bn}/${c.ch}#study=discover`;
- $("progText").textContent=`성경 전체 ${TOTAL}장 중 ${c.idx+1}번째 장`;
- $("progBar").style.width=((c.idx+1)/TOTAL*100).toFixed(1)+"%";
+ const done=mod(c.idx-READ_START,TOTAL)+1,pct=done/TOTAL*100;
+ $("progPct").textContent=pct.toFixed(1)+"%";
+ $("progText").textContent=`마태복음 1장부터 ${done}장 읽음 · 전체 ${TOTAL}장`;
+ $("progBar").style.width=pct.toFixed(1)+"%";
  const who=recorderOf(sel),r=recs[sel];
  $("recLabel").textContent=isToday?"오늘 녹음 담당":"이날 녹음 담당";
  $("recWho").textContent=who+" 님";
