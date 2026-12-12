@@ -51,6 +51,10 @@ h1{font:700 clamp(40px,9vw,64px)/1.05 "Noto Serif KR",serif;margin:6px 0 10px}
 .rec .who{font:700 28px/1.2 "Noto Serif KR",serif;margin:4px 0 6px}
 .rec .st{font-size:15px}
 .rec .st.ok{color:#f3cf86;font-weight:700}
+.makeup{margin-top:12px;display:grid;gap:8px}
+.makeup .mk{background:rgba(255,210,122,.18);border:1px solid rgba(255,210,122,.5);border-radius:12px;padding:10px 12px;font-size:16px}
+.makeup .mk b{color:#ffd27a}
+.makeup button{margin-top:8px;min-height:44px;width:100%;border:0;border-radius:10px;background:#ffd27a;color:#14254a;font:700 16px "Noto Sans KR",sans-serif;cursor:pointer}
 .rec .next{font-size:17px;opacity:.75;margin-top:8px}
 button.recbtn{width:100%;margin-top:10px;min-height:48px;border:0;border-radius:12px;background:var(--gold);color:#1e1206;font:700 18px "Noto Sans KR",sans-serif;cursor:pointer}
 button.recbtn.done{background:#fff;color:#1b3668}
@@ -160,6 +164,7 @@ footer{color:var(--mute);font-size:17px;padding:24px 0 40px}
     <button class="recbtn" id="recBtn" hidden>녹음 올렸어요</button>
     <div class="msg" id="recMsg"></div>
     <div class="next" id="recNext"></div>
+    <div class="makeup" id="makeup"></div>
    </div>
    </div>
   </div>
@@ -228,15 +233,7 @@ function chapterOf(date){
  let b=0;while(b+1<BOOKS.length&&CUM[b+1]<=idx)b++;
  return {book:BOOKS[b][0],bn:b+1,ch:idx-CUM[b]+1,idx};
 }
-// 녹음 담당: 완료("녹음 올렸어요")를 눌러야 다음 사람으로 넘어가요. 못 하면 다음 날도 같은 사람이에요.
-function recorderOf(d){
- const s0=dayNum(ROT_START),n=dayNum(d),tn=dayNum(today()),N=ROTATION.length;
- if(n<s0)return ROTATION[mod(n-s0,N)];
- let p=0;const end=Math.min(n,tn);
- for(let x=s0;x<end;x++)if(recs[fromNum(x)])p++;
- if(n>tn)p+=n-tn;
- return ROTATION[p%N];
-}
+const recorderOf=d=>ROTATION[mod(dayNum(d)-dayNum(ROT_START),ROTATION.length)];
 const chText=c=>`${c.book} ${c.ch}장`;
 const hex=s=>Array.from(new TextEncoder().encode(s.trim()),b=>b.toString(16).padStart(2,"0")).join("");
 const docId=(d,name)=>d+"~"+hex(name);
@@ -272,6 +269,9 @@ function renderHeader(){
  const b=$("recBtn");b.hidden=!(myName===who&&sel<=t);
  b.textContent=r?"녹음 완료 (누르면 취소)":"녹음 올렸어요";b.classList.toggle("done",!!r);
  $("recNext").textContent="내일 녹음: "+recorderOf(fromNum(dayNum(sel)+1))+" 님";
+ // 보충 녹음: 지난 7일 동안 담당이었는데 완료를 안 누른 날
+ const miss=[];if(sel<=t)for(let k=7;k>=1;k--){const d=fromNum(dayNum(sel)-k);if(d>=ROT_START&&!recs[d])miss.push(d)}
+ $("makeup").innerHTML=miss.map(d=>{const w=recorderOf(d);return `<div class="mk">보충 녹음 필요: <b>${esc(w)} 님</b> · ${esc(pretty(d))} ${esc(chText(chapterOf(d)))}${w===myName?`<button data-mk="${d}">보충 녹음 올렸어요</button>`:""}</div>`}).join("");
 }
 function renderFeed(){
  const t=today(),c=chapterOf(sel),list=byDate(sel),me=mine(sel);
@@ -327,6 +327,8 @@ $("cards").addEventListener("click",async e=>{
   try{await deleteDoc(doc(db,"checks",dl.dataset.del))}catch(err){$("vmsg").textContent=errText(err)}}
 });
 
+$("makeup").addEventListener("click",async e=>{const b=e.target.closest("[data-mk]");if(!b||!db)return;const d=b.dataset.mk;
+ try{await setDoc(doc(db,"recs",d),{date:d,name:myName,at:Date.now()})}catch(err){$("recMsg").textContent=errText(err)}});
 $("recBtn").addEventListener("click",async()=>{
  const m=$("recMsg");m.textContent="";if(!db){m.textContent="아직 연결되지 않았어요.";return}
  try{if(recs[sel])await deleteDoc(doc(db,"recs",sel));else await setDoc(doc(db,"recs",sel),{date:sel,name:myName,at:Date.now()})}catch(e){m.textContent=errText(e)}
