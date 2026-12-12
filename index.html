@@ -24,13 +24,21 @@ header{background:var(--wine);color:var(--wineInk);padding:18px 0 26px}
 .nav button{background:rgba(255,255,255,.12);color:inherit;border:0;border-radius:10px;min-width:44px;height:44px;font-size:18px;cursor:pointer}
 .nav .day{font-size:15px;min-width:8.5em;text-align:center}
 .today-btn{font-size:14px!important;padding:0 12px}
-.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end;margin-top:22px}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end;margin-top:22px}
 @media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}}
 .label{font-size:15px;opacity:.8}
+h1 a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:rgba(243,207,134,.7)}
 h1{font:700 clamp(40px,9vw,64px)/1.05 "Noto Serif KR",serif;margin:6px 0 10px}
 .sub{font-size:14px;opacity:.85}
 .prog{height:6px;background:rgba(255,255,255,.18);border-radius:6px;margin-top:10px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--gold)}
+.who-box{margin-bottom:12px}
+.who-box .t{font-size:14px;opacity:.85;margin-bottom:8px}
+.who-box .chip{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff6ee;min-height:40px;padding:0 14px;font-size:15px}
+.who-box .chip.on{background:#fff6ee;color:#6e1a28;border-color:#fff6ee}
+.who-box .chip .ck{color:#f3cf86}
+.who-box .chip.on .ck{color:#b07a1c}
+.who-box .chip.add{color:rgba(255,246,238,.75)}
 .rec{background:rgba(255,255,255,.09);border-radius:16px;padding:16px}
 .rec .t{font-size:14px;opacity:.85}
 .rec .who{font:700 28px/1.2 "Noto Serif KR",serif;margin:4px 0 6px}
@@ -81,6 +89,14 @@ form.verse{background:var(--panel);border-radius:16px;padding:16px;display:grid;
 .status div.ok{background:light-dark(#f3e6cc,#3a2b12)}
 .status small{color:var(--mute)}
 .status div.ok small{color:var(--gold);font-weight:700}
+.days{display:grid;gap:6px}
+.days button{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:2px 10px;text-align:start;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:10px 12px;cursor:pointer;font:inherit;width:100%}
+.days button.sel{outline:3px solid var(--gold);outline-offset:1px}
+.days .dt{font-weight:700;grid-row:span 2}
+.days .ch{font-size:14px;color:var(--mute)}
+.days .nm{font-size:15px}
+.days .nm em{font-style:normal;color:var(--mute)}
+.days .cnt{color:var(--gold);font-weight:700}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .cal .h{font-size:13px;color:var(--mute);text-align:center}
 .cal button{aspect-ratio:1/1;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px}
@@ -115,9 +131,16 @@ footer{color:var(--mute);font-size:13px;padding:24px 0 40px}
   <div class="hero">
    <div>
     <div class="label" id="rangeLabel">오늘 읽을 범위</div>
-    <h1 id="chapter">고린도전서 6장</h1>
+    <h1><a id="chapter" href="https://wol.jw.org/ko/wol/b/r8/lp-ko/nwtsty/46/6#study=discover" target="_blank" rel="noopener">고린도전서 6장</a></h1>
+    <div class="sub" style="margin-bottom:6px">장 이름을 누르면 성경 본문이 열려요</div>
     <div class="sub" id="progText"></div>
     <div class="prog"><i id="progBar" style="width:0"></i></div>
+   </div>
+   <div>
+   <div class="who-box">
+    <div class="t">나는 누구인가요?</div>
+    <div class="chips" id="names"></div>
+    <div class="addrow" id="addRow"><input id="newName" maxlength="20" placeholder="새 이름"><button class="btn" id="addBtn" type="button">추가</button></div>
    </div>
    <div class="rec">
     <div class="t" id="recLabel">오늘 녹음 담당</div>
@@ -127,18 +150,13 @@ footer{color:var(--mute);font-size:13px;padding:24px 0 40px}
     <div class="msg" id="recMsg"></div>
     <div class="next" id="recNext"></div>
    </div>
+   </div>
   </div>
  </div>
 </header>
 
 <main class="wrap">
- <section>
-  <h2>나는 누구인가요?</h2>
-  <div class="chips" id="names"></div>
-  <div class="addrow" id="addRow"><input id="newName" maxlength="20" placeholder="새 이름"><button class="btn" id="addBtn" type="button">추가</button></div>
- </section>
-
- <section>
+  <section>
   <h2 id="feedTitle">오늘의 성구</h2>
   <div class="grid2">
    <form class="verse" id="verseForm">
@@ -152,7 +170,6 @@ footer{color:var(--mute);font-size:13px;padding:24px 0 40px}
    <div>
     <div class="status" id="status"></div>
     <div class="cards" id="cards" style="margin-top:14px"></div>
-    <div class="share"><button class="btn" id="copyBtn" type="button">카톡에 붙일 글 복사</button><span class="msg" id="copyMsg"></span></div>
    </div>
   </div>
  </section>
@@ -162,8 +179,8 @@ footer{color:var(--mute);font-size:13px;padding:24px 0 40px}
   <div class="grid2">
    <div>
     <div class="calhead"><button id="mPrev" aria-label="지난달">‹</button><b id="mLabel"></b><button id="mNext" aria-label="다음달">›</button></div>
-    <div class="cal" id="cal"></div>
-    <p class="msg" style="color:var(--mute)">숫자는 그날 성구를 올린 사람 수예요. 진한 칸은 내가 출석한 날이고, 칸을 누르면 그날로 이동해요.</p>
+    <div class="days" id="cal"></div>
+    <p class="msg" style="color:var(--mute)">날짜를 누르면 그날 성구로 이동해요.</p>
    </div>
    <div>
     <h2 style="font-size:20px">함께 읽는 사람들</h2>
@@ -201,7 +218,7 @@ const mod=(a,n)=>((a%n)+n)%n;
 function chapterOf(date){
  const idx=mod(CUM[plan.book]+plan.ch-1+(dayNum(date)-dayNum(plan.start)),TOTAL);
  let b=0;while(b+1<BOOKS.length&&CUM[b+1]<=idx)b++;
- return {book:BOOKS[b][0],ch:idx-CUM[b]+1,idx};
+ return {book:BOOKS[b][0],bn:b+1,ch:idx-CUM[b]+1,idx};
 }
 const recorderOf=d=>ROTATION[mod(dayNum(d)-dayNum(ROT_START),ROTATION.length)];
 const chText=c=>`${c.book} ${c.ch}장`;
@@ -226,6 +243,7 @@ function renderHeader(){
  $("dayLabel").textContent=pretty(sel);
  $("rangeLabel").textContent=isToday?"오늘 읽을 범위":(sel<t?"이날 읽은 범위":"이날 읽을 범위");
  $("chapter").textContent=chText(c);
+ $("chapter").href=`https://wol.jw.org/ko/wol/b/r8/lp-ko/nwtsty/${c.bn}/${c.ch}#study=discover`;
  $("progText").textContent=`성경 전체 ${TOTAL}장 중 ${c.idx+1}번째 장`;
  $("progBar").style.width=((c.idx+1)/TOTAL*100).toFixed(1)+"%";
  const who=recorderOf(sel),r=recs[sel];
@@ -249,12 +267,11 @@ function renderFeed(){
 function renderCal(){
  const [y,m]=viewMonth.split("-").map(Number);
  $("mLabel").textContent=`${y}년 ${m}월`;
- const first=new Date(y,m-1,1).getDay(),days=new Date(y,m,0).getDate(),t=today(),counts={},meSet=new Set();
- for(const e of entries){counts[e.date]=(counts[e.date]||0)+1;if(e.name===myName)meSet.add(e.date)}
- let out=WD.map(w=>`<div class="h">${w}</div>`).join("")+"<div></div>".repeat(first);
- for(let d=1;d<=days;d++){const s=`${y}-${pad(m)}-${pad(d)}`,n=counts[s]||0;
-  out+=`<button data-day="${s}" class="${meSet.has(s)?"me":""} ${s===sel?"sel":""} ${s>t?"future":""}" aria-label="${m}월 ${d}일 ${n}명">${d}${n?`<small>${n}</small>`:""}</button>`}
- $("cal").innerHTML=out;
+ const days=new Date(y,m,0).getDate(),t=today();let out="";
+ for(let d=days;d>=1;d--){const s=`${y}-${pad(m)}-${pad(d)}`;if(s>t||s<plan.start)continue;
+  const list=byDate(s),c=chapterOf(s);
+  out+=`<button data-day="${s}" class="${s===sel?"sel":""}"><span class="dt">${m}/${d} (${WD[new Date(y,m-1,d).getDay()]})</span><span class="ch">${esc(chText(c))} · 녹음 ${esc(recorderOf(s))}${recs[s]?" ✓":""}</span><span class="nm">${list.length?`<span class="cnt">${list.length}명</span> ${esc(list.map(e=>e.name).join(", "))}`:"<em>아직 아무도 없어요</em>"}</span></button>`}
+ $("cal").innerHTML=out||'<div class="empty">이 달에는 아직 기록이 없어요.</div>';
 }
 function streak(dates,t){let n=dayNum(t);if(!dates.has(t))n--;let s=0;while(dates.has(fromNum(n))){s++;n--}return s}
 function renderMates(){
@@ -309,13 +326,7 @@ $("cal").addEventListener("click",e=>{const b=e.target.closest("[data-day]");if(
 const shiftM=k=>{let [y,m]=viewMonth.split("-").map(Number);m+=k;if(m<1){m=12;y--}if(m>12){m=1;y++}viewMonth=`${y}-${pad(m)}`;renderCal()};
 $("mPrev").addEventListener("click",()=>shiftM(-1));$("mNext").addEventListener("click",()=>shiftM(1));
 
-$("copyBtn").addEventListener("click",async()=>{
- const c=chapterOf(sel),list=byDate(sel);
- let t=`📖 ${pretty(sel)} 성서 읽기: ${chText(c)}\n🎙 녹음: ${recorderOf(sel)}${recs[sel]?" (완료)":""}\n출석 ${list.length}명${list.length?": "+list.map(e=>e.name).join(", "):""}`;
- for(const e of list)t+=`\n\n${e.name}: "${e.verse}"${e.ref?" ("+c.book+" "+c.ch+":"+e.ref.replace(/절/g,"")+")":""}${e.note?"\n  "+e.note:""}`;
- t+="\n\n"+location.href.split("#")[0];
- try{await navigator.clipboard.writeText(t);$("copyMsg").textContent="복사했어요. 카톡방에 붙여 넣어 주세요."}catch(err){$("copyMsg").textContent="복사가 막혔어요."}
-});
+
 
 render();
 const timer=setTimeout(()=>{if(!loaded)$("status").insertAdjacentHTML("beforebegin",'<p class="msg">출석 기록에 아직 연결되지 않았어요. 인터넷 연결을 확인해 주세요.</p>')},10000);
@@ -326,7 +337,7 @@ try{
   entries=snap.docs.map(d=>{const x=d.data()||{};return{id:d.id,date:String(x.date||""),name:String(x.name||""),verse:String(x.verse||""),ref:String(x.ref||""),note:String(x.note||""),at:+x.at||0,likes:Array.isArray(x.likes)?x.likes.map(String):[]}}).filter(e=>e.date&&e.name&&e.verse);
   render();
  },()=>{clearTimeout(timer);loaded=true});
- onSnapshot(collection(db,"recs"),snap=>{recs={};for(const d of snap.docs){const x=d.data();if(x&&x.date)recs[String(x.date)]=String(x.name||"")}renderHeader()},()=>{});
+ onSnapshot(collection(db,"recs"),snap=>{recs={};for(const d of snap.docs){const x=d.data();if(x&&x.date)recs[String(x.date)]=String(x.name||"")}renderHeader();renderCal()},()=>{});
 }catch(e){clearTimeout(timer)}
 }
 </script>
