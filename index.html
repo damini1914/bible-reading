@@ -78,6 +78,7 @@ h2{font:700 25px/1.25 "Noto Serif KR",serif;margin:0 0 12px}
 form.verse{background:var(--panel);border-radius:16px;padding:16px;display:grid;gap:10px;align-content:start}
 .row{display:grid;grid-template-columns:5em minmax(0,1fr);gap:10px;align-items:center}
 .row span{font-size:16px;color:var(--mute)}
+.kakao{min-height:52px;border:0;border-radius:12px;background:#fee500;color:#191600;font:700 18px "Noto Sans KR",sans-serif;cursor:pointer}
 .fl{font-size:16px;color:var(--mute);margin-bottom:-6px}
 .card .v{margin:0;font:600 20px/1.65 "Noto Serif KR",serif;white-space:pre-wrap}
 .card .v b{color:var(--gold)}
@@ -181,6 +182,7 @@ footer{color:var(--mute);font-size:17px;padding:24px 0 40px}
     <label class="fl" for="vtext">성구</label><textarea id="vtext" maxlength="800"></textarea>
     <button type="submit" class="btn" id="vsubmit">성구 올리고 출석하기</button>
     <div class="msg" id="vmsg"></div>
+    <button type="button" class="kakao" id="shareBtn" hidden>카톡방에 알리기</button>
    </form>
    <div>
     <div class="status" id="status"></div>
@@ -278,6 +280,7 @@ function renderFeed(){
  $("feedTitle").textContent=(sel===t?"오늘의 성구":pretty(sel)+" 성구")+" · "+chText(c);
  $("meLine").innerHTML=myName?`<b>${esc(myName)}</b> 님으로 올려요.`:"위에서 내 이름을 먼저 눌러 주세요.";
  $("vref").placeholder=`${c.ch}장 1절`;
+ $("shareBtn").hidden=!me;
  $("vsubmit").textContent=me?"성구 고치기":"성구 올리고 출석하기";
  const done=new Map(list.map(e=>[e.name,e]));
  $("status").innerHTML=members().filter(n=>ROTATION.includes(n)||done.has(n)).map(n=>`<div class="${done.has(n)?"ok":""}"><span>${esc(n)}</span><small>${done.has(n)?"출석":"아직"}</small></div>`).join("");
@@ -305,6 +308,12 @@ $("names").addEventListener("click",e=>{
 $("addBtn").addEventListener("click",()=>{const n=$("newName").value.trim().slice(0,20);if(!n)return;if(!members().includes(n))extra.push(n);myName=n;saveLocal();$("newName").value="";$("addRow").classList.remove("show");render()});
 $("newName").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("addBtn").click()}});
 
+function shareText(e){const c=chapterOf(e.date);let ref=e.ref.trim();if(ref&&!ref.includes("장"))ref=c.ch+"장 "+ref;
+ return `${c.book} ${ref||c.ch+"장"} : ${e.verse}\n- ${e.name}\n\n${location.href.split("#")[0]}`}
+$("shareBtn").addEventListener("click",async()=>{const me=mine(sel);if(!me)return;const text=shareText(me),m=$("vmsg");
+ if(navigator.share){try{await navigator.share({text});return}catch(err){if(err&&err.name==="AbortError")return}}
+ try{await navigator.clipboard.writeText(text);m.textContent="복사했어요. 카톡방에 붙여 넣어 주세요."}catch(err){m.textContent="이 기기에서는 공유가 안 돼요."}
+});
 $("verseForm").addEventListener("submit",async ev=>{
  ev.preventDefault();const m=$("vmsg");m.textContent="";
  if(!myName){m.textContent="위에서 내 이름을 먼저 눌러 주세요.";window.scrollTo({top:$("names").offsetTop-80,behavior:"smooth"});return}
@@ -313,7 +322,7 @@ $("verseForm").addEventListener("submit",async ev=>{
  if(!db){m.textContent="아직 연결되지 않았어요.";return}
  const me=mine(sel);
  try{await setDoc(doc(db,"checks",docId(sel,myName)),{date:sel,name:myName,key:hex(myName),verse,ref:$("vref").value.trim(),note:"",at:me?.at||Date.now(),likes:me?.likes||[]});
-  $("vtext").value=$("vref").value="";m.textContent=me?"고쳤어요.":"출석 완료! 나눠 주셔서 고마워요."}
+  $("vtext").value=$("vref").value="";m.textContent=me?"고쳤어요.":"출석 완료! 아래 버튼으로 카톡방에 알려 주세요."}
  catch(e){m.textContent=errText(e)}
 });
 
