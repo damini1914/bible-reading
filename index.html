@@ -100,9 +100,10 @@ form.verse{background:var(--panel);border-radius:16px;padding:16px;display:grid;
 .empty{color:var(--mute);background:var(--panel);border-radius:14px;padding:18px}
 .status{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
 .status div{border-radius:12px;padding:10px 12px;background:var(--panel);font-size:17px;display:flex;justify-content:space-between;gap:6px}
-.status div.ok{background:rgba(255,210,122,.25)}
-.status small{color:var(--mute)}
-.status div.ok small{color:var(--gold);font-weight:700}
+.status div{color:rgba(255,255,255,.55);border:1px dashed rgba(255,255,255,.3)}
+.status div.ok{background:#ffd27a;color:#0f2147;font-weight:700;border:1px solid #ffd27a}
+.status small{color:rgba(255,255,255,.55)}
+.status div.ok small{color:#0f2147;font-weight:700}
 .days{display:grid;gap:6px}
 .days button{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:2px 10px;text-align:start;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:10px 12px;cursor:pointer;font:inherit;width:100%}
 .days button.sel{outline:3px solid var(--gold);outline-offset:1px}
