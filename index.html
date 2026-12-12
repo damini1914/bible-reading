@@ -285,8 +285,14 @@ function renderFeed(){
  $("vsubmit").textContent=me?"성구 고치기":"성구 올리고 출석하기";
  const done=new Map(list.map(e=>[e.name,e]));
  $("status").innerHTML=members().filter(n=>ROTATION.includes(n)||done.has(n)).map(n=>`<div class="${done.has(n)?"ok":""}"><span>${esc(n)}</span><small>${done.has(n)?"출석":"아직"}</small></div>`).join("");
- $("cards").innerHTML=list.length?list.map(e=>{const liked=myName&&e.likes.includes(myName);return `<div class="card"><p class="v">${e.ref?`<b>${esc(e.ref)} :</b> `:""}${esc(e.verse)}</p><div class="foot"><b>${esc(e.name)}</b><span><button class="heart ${liked?"on":""}" data-like="${esc(e.id)}" aria-label="공감">${liked?"❤️":"🤍"} ${e.likes.length||""}</button>${e.name===myName?` <button class="link" data-edit="${esc(e.id)}">고치기</button><button class="link" data-del="${esc(e.id)}">지우기</button>`:""}</span></div>${e.likes.length?`<div class="likers">${esc(e.likes.join(", "))}</div>`:""}</div>`}).join(""):`<div class="empty">${sel>t?"아직 오지 않은 날이에요.":"아직 올라온 성구가 없어요. 첫 번째로 나눠 주세요."}</div>`;
+ $("cards").innerHTML=list.length?list.map(e=>{const liked=myName&&e.likes.includes(myName);return `<div class="card"><p class="v">${e.ref?`<b>${esc(fmtRef(e.ref,c.ch))} :</b> `:""}${esc(e.verse)}</p><div class="foot"><b>${esc(e.name)}</b><span><button class="heart ${liked?"on":""}" data-like="${esc(e.id)}" aria-label="공감">${liked?"❤️":"🤍"} ${e.likes.length||""}</button>${e.name===myName?` <button class="link" data-edit="${esc(e.id)}">고치기</button><button class="link" data-del="${esc(e.id)}">지우기</button>`:""}</span></div>${e.likes.length?`<div class="likers">${esc(e.likes.join(", "))}</div>`:""}</div>`}).join(""):`<div class="empty">${sel>t?"아직 오지 않은 날이에요.":"아직 올라온 성구가 없어요. 첫 번째로 나눠 주세요."}</div>`;
 }
+// "7:31", "31", "31절", "7장 31절" 모두 "7장 31절"로 맞춰요.
+function fmtRef(ref,ch){ref=String(ref||"").trim();if(!ref)return"";
+ let m=ref.match(/^(\d+)\s*[:：]\s*([\d\s,~\-]+)$/);if(m)return `${m[1]}장 ${m[2].trim()}절`;
+ if(/^[\d\s,~\-]+$/.test(ref))return `${ch}장 ${ref}절`;
+ if(!ref.includes("장"))return `${ch}장 ${ref}`;
+ return ref}
 const short=n=>n.length>=3?n.slice(1):n;
 function renderCal(){
  const [y,m]=viewMonth.split("-").map(Number);
@@ -309,7 +315,7 @@ $("names").addEventListener("click",e=>{
 $("addBtn").addEventListener("click",()=>{const n=$("newName").value.trim().slice(0,20);if(!n)return;if(!members().includes(n))extra.push(n);myName=n;saveLocal();$("newName").value="";$("addRow").classList.remove("show");render()});
 $("newName").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("addBtn").click()}});
 
-function shareText(e){const c=chapterOf(e.date);let ref=e.ref.trim();if(ref&&!ref.includes("장"))ref=c.ch+"장 "+ref;
+function shareText(e){const c=chapterOf(e.date),ref=fmtRef(e.ref,c.ch);
  return `오늘의 픽❤️\n${c.book} ${ref||c.ch+"장"} : ${e.verse}`}
 $("shareBtn").addEventListener("click",async()=>{const me=mine(sel);if(!me)return;const text=shareText(me),m=$("vmsg");
  if(navigator.share){try{await navigator.share({text});return}catch(err){if(err&&err.name==="AbortError")return}}
