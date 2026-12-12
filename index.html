@@ -228,7 +228,15 @@ function chapterOf(date){
  let b=0;while(b+1<BOOKS.length&&CUM[b+1]<=idx)b++;
  return {book:BOOKS[b][0],bn:b+1,ch:idx-CUM[b]+1,idx};
 }
-const recorderOf=d=>ROTATION[mod(dayNum(d)-dayNum(ROT_START),ROTATION.length)];
+// 녹음 담당: 완료("녹음 올렸어요")를 눌러야 다음 사람으로 넘어가요. 못 하면 다음 날도 같은 사람이에요.
+function recorderOf(d){
+ const s0=dayNum(ROT_START),n=dayNum(d),tn=dayNum(today()),N=ROTATION.length;
+ if(n<s0)return ROTATION[mod(n-s0,N)];
+ let p=0;const end=Math.min(n,tn);
+ for(let x=s0;x<end;x++)if(recs[fromNum(x)])p++;
+ if(n>tn)p+=n-tn;
+ return ROTATION[p%N];
+}
 const chText=c=>`${c.book} ${c.ch}장`;
 const hex=s=>Array.from(new TextEncoder().encode(s.trim()),b=>b.toString(16).padStart(2,"0")).join("");
 const docId=(d,name)=>d+"~"+hex(name);
