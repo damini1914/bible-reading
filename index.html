@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>성서 읽기 출석부</title>
-<meta name="description" content="함께 성경을 하루 한 장씩 읽는 모임의 출석부입니다. 오늘 읽을 장이 크게 보이고, 이름을 적고 읽었다고 표시하거나 마음에 남은 성구를 나눌 수 있습니다. 달력과 참여자별 연속 출석 기록이 함께 나옵니다. 성경 통독표, 큐티 나눔방과 비슷합니다.">
+<meta name="description" content="하루 한 장 함께 읽는 성서 읽기 모임의 출석부. 오늘 읽을 장과 녹음 담당을 확인하고, 성구를 올리면 출석이 됩니다.">
 <meta property="og:title" content="하루 한 장 성서 읽기 출석부">
-<meta property="og:description" content="오늘 읽을 장을 확인하고, 이름만 적어 출석하고, 마음에 남은 성구를 나눠요.">
+<meta property="og:description" content="오늘 읽을 장과 녹음 담당을 확인하고, 마음에 남은 성구를 올려 출석해요.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -14,78 +14,90 @@
 --bg:light-dark(#ffffff,#16100f);--ink:light-dark(#1d1716,#f2ebe8);--mute:light-dark(#6b605d,#b3a6a2);
 --wine:light-dark(#6e1a28,#4a1119);--wineInk:#fff6ee;--gold:light-dark(#b07a1c,#e0ad4c);
 --panel:light-dark(#f6f0ec,#231918);--line:light-dark(#e6dcd6,#3a2c2a);--card:light-dark(#fff,#1d1514)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
-header{background:var(--wine);color:var(--wineInk);padding:22px 0 30px}
+header{background:var(--wine);color:var(--wineInk);padding:18px 0 26px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .brand{font-weight:500;opacity:.85;font-size:15px}
 .nav{display:flex;align-items:center;gap:6px}
 .nav button{background:rgba(255,255,255,.12);color:inherit;border:0;border-radius:10px;min-width:44px;height:44px;font-size:18px;cursor:pointer}
-.nav button:disabled{opacity:.35}
-.nav .day{font-size:15px;min-width:9em;text-align:center}
+.nav .day{font-size:15px;min-width:8.5em;text-align:center}
 .today-btn{font-size:14px!important;padding:0 12px}
-.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end;margin-top:26px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end;margin-top:22px}
 @media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}}
 .label{font-size:15px;opacity:.8}
-h1{font:700 clamp(40px,9vw,64px)/1.05 "Noto Serif KR",serif;margin:6px 0 10px;letter-spacing:-.01em}
-.sub{font-size:15px;opacity:.85}
-.prog{height:6px;background:rgba(255,255,255,.18);border-radius:6px;margin-top:14px;overflow:hidden}
+h1{font:700 clamp(40px,9vw,64px)/1.05 "Noto Serif KR",serif;margin:6px 0 10px}
+.sub{font-size:14px;opacity:.85}
+.prog{height:6px;background:rgba(255,255,255,.18);border-radius:6px;margin-top:10px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--gold)}
-.check{background:rgba(255,255,255,.08);border-radius:16px;padding:16px}
-.check label{font-size:14px;opacity:.85;display:block;margin-bottom:6px}
-input,textarea,select{font:inherit;font-size:16px;width:100%;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 12px;min-height:44px}
-.check input{border:0}
+.rec{background:rgba(255,255,255,.09);border-radius:16px;padding:16px}
+.rec .t{font-size:14px;opacity:.85}
+.rec .who{font:700 28px/1.2 "Noto Serif KR",serif;margin:4px 0 6px}
+.rec .st{font-size:15px}
+.rec .st.ok{color:#f3cf86;font-weight:700}
+.rec .next{font-size:13px;opacity:.75;margin-top:8px}
+button.recbtn{width:100%;margin-top:10px;min-height:48px;border:0;border-radius:12px;background:var(--gold);color:#1e1206;font:700 16px "Noto Sans KR",sans-serif;cursor:pointer}
+button.recbtn.done{background:rgba(255,255,255,.9);color:#6e1a28}
+input,textarea{font:inherit;font-size:16px;width:100%;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 12px;min-height:44px}
 textarea{resize:vertical;min-height:90px}
-button.main{width:100%;margin-top:10px;min-height:52px;border:0;border-radius:12px;background:var(--gold);color:#1e1206;font:700 17px "Noto Sans KR",sans-serif;cursor:pointer}
-button.main.done{background:rgba(255,255,255,.9);color:var(--wine)}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.readers{margin-top:12px;font-size:14px;opacity:.9}
-.msg{font-size:14px;margin-top:8px;min-height:1.2em}
-section{padding:34px 0 8px}
-h2{font:700 24px/1.2 "Noto Serif KR",serif;margin:0 0 14px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.msg{font-size:14px;margin-top:6px;min-height:1.2em}
+section{padding:28px 0 6px}
+h2{font:700 22px/1.25 "Noto Serif KR",serif;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 16px "Noto Sans KR",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--wine);border-color:var(--wine);color:var(--wineInk)}
+:root .chip.on{background:#6e1a28}
+.chip .ck{color:var(--gold);font-weight:700}
+.chip.on .ck{color:#f3cf86}
+.chip.add{border-style:dashed;color:var(--mute)}
+.addrow{display:none;gap:8px;margin-top:10px}
+.addrow.show{display:flex}
+.addrow button{flex:none}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px}
 @media(max-width:780px){.grid2{grid-template-columns:minmax(0,1fr)}}
 form.verse{background:var(--panel);border-radius:16px;padding:16px;display:grid;gap:10px;align-content:start}
-.row{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;align-items:center}
+.row{display:grid;grid-template-columns:5em minmax(0,1fr);gap:10px;align-items:center}
 .row span{font-size:14px;color:var(--mute)}
-form.verse button{min-height:48px;border:0;border-radius:12px;background:var(--wine);color:var(--wineInk);font:700 16px "Noto Sans KR",sans-serif;cursor:pointer}
-:root[data-theme=dark] form.verse button{background:#8a2a39}
+.me-line{font-size:15px}
+.me-line b{color:var(--gold)}
+.btn{min-height:48px;border:0;border-radius:12px;background:#6e1a28;color:#fff6ee;font:700 16px "Noto Sans KR",sans-serif;cursor:pointer;padding:0 16px}
 .cards{display:grid;gap:12px}
 .card{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px}
-.card q{display:block;font:600 18px/1.6 "Noto Serif KR",serif;quotes:none}
+.card q{display:block;font:600 18px/1.6 "Noto Serif KR",serif;quotes:none;white-space:pre-wrap}
 .card .ref{color:var(--gold);font-weight:700;font-size:14px;margin-bottom:4px}
-.card .note{margin-top:6px;color:var(--mute);font-size:15px}
-.card .who{margin-top:8px;font-size:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.card .who b{font-weight:700}
-.link{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:14px;padding:6px 0;min-height:32px}
+.card .note{margin-top:6px;color:var(--mute);font-size:15px;white-space:pre-wrap}
+.card .foot{margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card .foot b{font-weight:700}
+.heart{min-height:40px;min-width:56px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:15px;padding:0 12px}
+.heart.on{background:light-dark(#fbe7ea,#3a1c21);border-color:#d64a5f}
+.heart[title]{cursor:pointer}
+.likers{font-size:13px;color:var(--mute)}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:14px;padding:6px 4px;min-height:36px}
 .empty{color:var(--mute);background:var(--panel);border-radius:14px;padding:18px}
+.status{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.status div{border-radius:12px;padding:10px 12px;background:var(--panel);font-size:15px;display:flex;justify-content:space-between;gap:6px}
+.status div.ok{background:light-dark(#f3e6cc,#3a2b12)}
+.status small{color:var(--mute)}
+.status div.ok small{color:var(--gold);font-weight:700}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .cal .h{font-size:13px;color:var(--mute);text-align:center}
 .cal button{aspect-ratio:1/1;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px}
 .cal button small{font-size:13px;color:var(--gold);font-weight:700;line-height:1}
-.cal button.me{background:var(--wine);color:var(--wineInk);border-color:var(--wine)}
+.cal button.me{background:#6e1a28;color:#fff6ee;border-color:#6e1a28}
 .cal button.me small{color:#f3cf86}
 .cal button.sel{outline:3px solid var(--gold);outline-offset:1px}
 .cal button.future{opacity:.45}
 .calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .calhead button{background:var(--panel);border:0;border-radius:10px;min-width:44px;height:44px;cursor:pointer;color:var(--ink);font-size:18px}
-.mates{display:grid;gap:8px}
 .mate{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .mate .nm{font-weight:700}
 .mate .st{font-size:14px;color:var(--mute);text-align:end}
 .bar{grid-column:1/-1;height:8px;background:var(--panel);border-radius:6px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--gold)}
-details{background:var(--panel);border-radius:14px;padding:14px 16px;margin:30px 0 10px}
-summary{cursor:pointer;font-weight:700;min-height:28px}
-.set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
-@media(max-width:600px){.set{grid-template-columns:minmax(0,1fr)}}
-.set label{font-size:14px;color:var(--mute)}
-.btn2{min-height:44px;border:0;border-radius:10px;background:var(--wine);color:var(--wineInk);padding:0 16px;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;margin-top:10px}
-footer{color:var(--mute);font-size:13px;padding:20px 0 40px}
-.share{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.share{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+footer{color:var(--mute);font-size:13px;padding:24px 0 40px}
 </style>
 </head>
 <body>
@@ -107,12 +119,13 @@ footer{color:var(--mute);font-size:13px;padding:20px 0 40px}
     <div class="sub" id="progText"></div>
     <div class="prog"><i id="progBar" style="width:0"></i></div>
    </div>
-   <div class="check">
-    <label for="name">내 이름</label>
-    <input id="name" maxlength="20" placeholder="이름을 적어 주세요" autocomplete="nickname">
-    <button class="main" id="readBtn">읽었어요</button>
-    <div class="msg" id="readMsg"></div>
-    <div class="readers" id="readers">출석 기록을 불러오는 중…</div>
+   <div class="rec">
+    <div class="t" id="recLabel">오늘 녹음 담당</div>
+    <div class="who" id="recWho"></div>
+    <div class="st" id="recSt">녹음 기다리는 중</div>
+    <button class="recbtn" id="recBtn" hidden>녹음 올렸어요</button>
+    <div class="msg" id="recMsg"></div>
+    <div class="next" id="recNext"></div>
    </div>
   </div>
  </div>
@@ -120,18 +133,26 @@ footer{color:var(--mute);font-size:13px;padding:20px 0 40px}
 
 <main class="wrap">
  <section>
-  <h2 id="shareTitle">오늘의 성구 나눔</h2>
+  <h2>나는 누구인가요?</h2>
+  <div class="chips" id="names"></div>
+  <div class="addrow" id="addRow"><input id="newName" maxlength="20" placeholder="새 이름"><button class="btn" id="addBtn" type="button">추가</button></div>
+ </section>
+
+ <section>
+  <h2 id="feedTitle">오늘의 성구</h2>
   <div class="grid2">
    <form class="verse" id="verseForm">
-    <div class="row"><span>장·절</span><input id="vref" placeholder="예: 19-20절" maxlength="30"></div>
-    <textarea id="vtext" placeholder="마음에 남은 말씀을 적어 주세요" maxlength="800" required></textarea>
+    <div class="me-line" id="meLine">위에서 내 이름을 먼저 눌러 주세요.</div>
+    <div class="row"><span>절</span><input id="vref" placeholder="예: 19-20절" maxlength="30"></div>
+    <textarea id="vtext" placeholder="마음에 남은 말씀을 적어 주세요" maxlength="800"></textarea>
     <textarea id="vnote" placeholder="한마디 (선택)" maxlength="400" style="min-height:60px"></textarea>
-    <button type="submit" id="vsubmit">성구 나누고 출석하기</button>
+    <button type="submit" class="btn" id="vsubmit">성구 올리고 출석하기</button>
     <div class="msg" id="vmsg"></div>
    </form>
    <div>
-    <div class="cards" id="cards"></div>
-    <div class="share"><button class="btn2" id="copyBtn" type="button">카톡에 붙일 글 복사</button><span class="msg" id="copyMsg"></span></div>
+    <div class="status" id="status"></div>
+    <div class="cards" id="cards" style="margin-top:14px"></div>
+    <div class="share"><button class="btn" id="copyBtn" type="button">카톡에 붙일 글 복사</button><span class="msg" id="copyMsg"></span></div>
    </div>
   </div>
  </section>
@@ -142,28 +163,30 @@ footer{color:var(--mute);font-size:13px;padding:20px 0 40px}
    <div>
     <div class="calhead"><button id="mPrev" aria-label="지난달">‹</button><b id="mLabel"></b><button id="mNext" aria-label="다음달">›</button></div>
     <div class="cal" id="cal"></div>
-    <p class="msg" style="color:var(--mute)">숫자는 그날 읽은 사람 수예요. 진한 칸은 내가 읽은 날이고, 칸을 누르면 그날로 이동해요.</p>
+    <p class="msg" style="color:var(--mute)">숫자는 그날 성구를 올린 사람 수예요. 진한 칸은 내가 출석한 날이고, 칸을 누르면 그날로 이동해요.</p>
    </div>
    <div>
     <h2 style="font-size:20px">함께 읽는 사람들</h2>
-    <div class="mates" id="mates"></div>
+    <div id="mates"></div>
    </div>
   </div>
  </section>
-
- 
- <footer>이름만 적으면 출석돼요. 같은 이름은 같은 사람으로 셉니다. 이 기기에서는 이름을 기억해 둬요.</footer>
+ <footer>성구를 올리면 그날 출석으로 기록돼요. 이 기기에서는 내 이름을 기억해 둬요.</footer>
 </main>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {getFirestore,collection,doc,setDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {getFirestore,collection,doc,setDoc,updateDoc,deleteDoc,onSnapshot,arrayUnion,arrayRemove} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyCp9FET8vv7O8GQ7EUw_LLswpa9wHEKpMA",authDomain:"bible-1914.firebaseapp.com",projectId:"bible-1914",storageBucket:"bible-1914.firebasestorage.app",messagingSenderId:"467105298755",appId:"1:467105298755:web:53b98b7ba81f2268ff17f6"};
 {
 const BOOKS=[["창세기",50],["출애굽기",40],["레위기",27],["민수기",36],["신명기",34],["여호수아",24],["사사기",21],["룻기",4],["사무엘상",31],["사무엘하",24],["열왕기상",22],["열왕기하",25],["역대상",29],["역대하",36],["에스라",10],["느헤미야",13],["에스더",10],["욥기",42],["시편",150],["잠언",31],["전도서",12],["아가",8],["이사야",66],["예레미야",52],["예레미야애가",5],["에스겔",48],["다니엘",12],["호세아",14],["요엘",3],["아모스",9],["오바댜",1],["요나",4],["미가",7],["나훔",3],["하박국",3],["스바냐",3],["학개",2],["스가랴",14],["말라기",4],["마태복음",28],["마가복음",16],["누가복음",24],["요한복음",21],["사도행전",28],["로마서",16],["고린도전서",16],["고린도후서",13],["갈라디아서",6],["에베소서",6],["빌립보서",4],["골로새서",4],["데살로니가전서",5],["데살로니가후서",3],["디모데전서",6],["디모데후서",4],["디도서",3],["빌레몬서",1],["히브리서",13],["야고보서",5],["베드로전서",5],["베드로후서",3],["요한일서",5],["요한이서",1],["요한삼서",1],["유다서",1],["요한계시록",22]];
 const CUM=[];let TOTAL=0;for(const [,n] of BOOKS){CUM.push(TOTAL);TOTAL+=n}
-const DEFAULT_PLAN={start:"2026-12-12",book:45,ch:6};
-let plan={...DEFAULT_PLAN};
+// 읽기 계획: 이 날짜에 이 장을 읽고, 하루 한 장씩 이어져요.
+let plan={start:"2026-12-12",book:45,ch:6};
+// 녹음 순서: 이 날짜부터 한 사람씩 돌아가요.
+const ROT_START="2026-12-12";
+const ROTATION=["고아라","고신우","김효린","김다미","김선민","고은우"];
+
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const pad=n=>String(n).padStart(2,"0");
@@ -173,101 +196,110 @@ const dayNum=s=>{const [y,m,d]=parts(s);return Math.round(Date.UTC(y,m-1,d)/864e
 const fromNum=n=>{const d=new Date(n*864e5);return d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate())};
 const today=()=>ymd(new Date());
 const WD=["일","월","화","수","목","금","토"];
-const pretty=s=>{const [y,m,d]=parts(s);const w=new Date(Date.UTC(y,m-1,d)).getUTCDay();return `${m}월 ${d}일 (${WD[w]})`};
+const pretty=s=>{const [y,m,d]=parts(s);return `${m}월 ${d}일 (${WD[new Date(Date.UTC(y,m-1,d)).getUTCDay()]})`};
+const mod=(a,n)=>((a%n)+n)%n;
 function chapterOf(date){
- let idx=CUM[plan.book]+plan.ch-1+(dayNum(date)-dayNum(plan.start));
- idx=((idx%TOTAL)+TOTAL)%TOTAL;
+ const idx=mod(CUM[plan.book]+plan.ch-1+(dayNum(date)-dayNum(plan.start)),TOTAL);
  let b=0;while(b+1<BOOKS.length&&CUM[b+1]<=idx)b++;
  return {book:BOOKS[b][0],ch:idx-CUM[b]+1,idx};
 }
+const recorderOf=d=>ROTATION[mod(dayNum(d)-dayNum(ROT_START),ROTATION.length)];
 const chText=c=>`${c.book} ${c.ch}장`;
-const hex=s=>Array.from(new TextEncoder().encode(s.trim().toLowerCase()),b=>b.toString(16).padStart(2,"0")).join("");
+const hex=s=>Array.from(new TextEncoder().encode(s.trim()),b=>b.toString(16).padStart(2,"0")).join("");
+const docId=(d,name)=>d+"~"+hex(name);
 
-let sel=today(),viewMonth=sel.slice(0,7);
-let entries=[];let db=null;let canWrite=true;
-let myName="";try{myName=localStorage.getItem("bible-name")||""}catch(e){}
-$("name").value=myName;
-$("name").addEventListener("input",()=>{myName=$("name").value.trim();try{localStorage.setItem("bible-name",myName)}catch(e){}render()});
+let sel=today(),viewMonth=sel.slice(0,7),entries=[],recs={},db=null,loaded=false;
+let myName="",extra=[];
+try{myName=localStorage.getItem("bible-name")||"";extra=JSON.parse(localStorage.getItem("bible-extra")||"[]")}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem("bible-name",myName);localStorage.setItem("bible-extra",JSON.stringify(extra))}catch(e){}};
 
-function byDate(d){return entries.filter(e=>e.date===d).sort((a,b)=>(a.at||0)-(b.at||0))}
-function mine(d){const h=hex(myName);return myName&&entries.find(e=>e.date===d&&e.key===h)}
+const members=()=>{const s=[...ROTATION];for(const n of [...extra,...entries.map(e=>e.name)])if(n&&!s.includes(n))s.push(n);return s};
+const byDate=d=>entries.filter(e=>e.date===d).sort((a,b)=>a.at-b.at);
+const mine=d=>myName&&entries.find(e=>e.date===d&&e.name===myName);
 
-function render(){
+function renderNames(){
+ const done=new Set(byDate(sel).map(e=>e.name));
+ $("names").innerHTML=members().map(n=>`<button class="chip ${n===myName?"on":""}" data-name="${esc(n)}">${esc(n)}${done.has(n)?'<span class="ck">✓</span>':""}</button>`).join("")+`<button class="chip add" id="addChip">+ 새 사람</button>`;
+}
+function renderHeader(){
  const t=today(),c=chapterOf(sel),isToday=sel===t;
  $("dayLabel").textContent=pretty(sel);
  $("rangeLabel").textContent=isToday?"오늘 읽을 범위":(sel<t?"이날 읽은 범위":"이날 읽을 범위");
  $("chapter").textContent=chText(c);
  $("progText").textContent=`성경 전체 ${TOTAL}장 중 ${c.idx+1}번째 장`;
  $("progBar").style.width=((c.idx+1)/TOTAL*100).toFixed(1)+"%";
- $("next").disabled=false;
- $("shareTitle").textContent=(isToday?"오늘의":pretty(sel)+"의")+" 성구 나눔 · "+chText(c);
- const list=byDate(sel),me=mine(sel);
- const rb=$("readBtn");
- rb.textContent=me?"읽었어요 ✓  (누르면 취소)":"읽었어요";
- rb.classList.toggle("done",!!me);
- rb.disabled=sel>t;
- $("readers").textContent=db===null&&!loaded?"출석 기록을 불러오는 중…":(list.length?`읽은 사람 ${list.length}명: `+list.map(e=>e.name).join(", "):"아직 읽은 사람이 없어요.");
- const withV=list.filter(e=>e.verse);
- $("cards").innerHTML=withV.length?withV.map(e=>`<div class="card">${e.ref?`<div class="ref">${esc(c.book+" "+c.ch+"장 "+e.ref)}</div>`:""}<q>${esc(e.verse)}</q>${e.note?`<div class="note">${esc(e.note)}</div>`:""}<div class="who"><b>${esc(e.name)}</b>${myName&&e.key===hex(myName)?`<button class="link" data-edit="${esc(e.id)}">고치기</button>`:""}</div></div>`).join(""):`<div class="empty">아직 나눈 성구가 없어요. 읽으면서 마음에 남은 구절을 먼저 나눠 주세요.</div>`;
- $("vsubmit").textContent=me&&me.verse?"성구 고치기":"성구 나누고 출석하기";
- renderCal();renderMates();
+ const who=recorderOf(sel),r=recs[sel];
+ $("recLabel").textContent=isToday?"오늘 녹음 담당":"이날 녹음 담당";
+ $("recWho").textContent=who+" 님";
+ $("recSt").textContent=r?"녹음 올림 ✓":(sel>t?"예정":"녹음 기다리는 중");
+ $("recSt").className="st"+(r?" ok":"");
+ const b=$("recBtn");b.hidden=!(myName===who&&sel<=t);
+ b.textContent=r?"녹음 완료 (누르면 취소)":"녹음 올렸어요";b.classList.toggle("done",!!r);
+ $("recNext").textContent="내일 녹음: "+recorderOf(fromNum(dayNum(sel)+1))+" 님";
 }
-
+function renderFeed(){
+ const t=today(),c=chapterOf(sel),list=byDate(sel),me=mine(sel);
+ $("feedTitle").textContent=(sel===t?"오늘의 성구":pretty(sel)+" 성구")+" · "+chText(c);
+ $("meLine").innerHTML=myName?`<b>${esc(myName)}</b> 님으로 올려요.`:"위에서 내 이름을 먼저 눌러 주세요.";
+ $("vsubmit").textContent=me?"성구 고치기":"성구 올리고 출석하기";
+ const done=new Map(list.map(e=>[e.name,e]));
+ $("status").innerHTML=members().filter(n=>ROTATION.includes(n)||done.has(n)).map(n=>`<div class="${done.has(n)?"ok":""}"><span>${esc(n)}</span><small>${done.has(n)?"출석":"아직"}</small></div>`).join("");
+ $("cards").innerHTML=list.length?list.map(e=>{const liked=myName&&e.likes.includes(myName);return `<div class="card">${e.ref?`<div class="ref">${esc(c.book+" "+c.ch+"장 "+e.ref)}</div>`:""}<q>${esc(e.verse)}</q>${e.note?`<div class="note">${esc(e.note)}</div>`:""}<div class="foot"><b>${esc(e.name)}</b><span><button class="heart ${liked?"on":""}" data-like="${esc(e.id)}" aria-label="공감">${liked?"❤️":"🤍"} ${e.likes.length||""}</button>${e.name===myName?` <button class="link" data-edit="${esc(e.id)}">고치기</button><button class="link" data-del="${esc(e.id)}">지우기</button>`:""}</span></div>${e.likes.length?`<div class="likers">${esc(e.likes.join(", "))}</div>`:""}</div>`}).join(""):`<div class="empty">${sel>t?"아직 오지 않은 날이에요.":"아직 올라온 성구가 없어요. 첫 번째로 나눠 주세요."}</div>`;
+}
 function renderCal(){
  const [y,m]=viewMonth.split("-").map(Number);
  $("mLabel").textContent=`${y}년 ${m}월`;
- const first=new Date(y,m-1,1).getDay(),days=new Date(y,m,0).getDate(),t=today();
- const counts={},meSet=new Set(),h=hex(myName);
- for(const e of entries){counts[e.date]=(counts[e.date]||0)+1;if(myName&&e.key===h)meSet.add(e.date)}
+ const first=new Date(y,m-1,1).getDay(),days=new Date(y,m,0).getDate(),t=today(),counts={},meSet=new Set();
+ for(const e of entries){counts[e.date]=(counts[e.date]||0)+1;if(e.name===myName)meSet.add(e.date)}
  let out=WD.map(w=>`<div class="h">${w}</div>`).join("")+"<div></div>".repeat(first);
- for(let d=1;d<=days;d++){const s=`${y}-${pad(m)}-${pad(d)}`;const n=counts[s]||0;
-  out+=`<button data-day="${s}" class="${meSet.has(s)?"me":""} ${s===sel?"sel":""} ${s>t?"future":""}" aria-label="${m}월 ${d}일, ${n}명 읽음">${d}${n?`<small>${n}</small>`:""}</button>`}
+ for(let d=1;d<=days;d++){const s=`${y}-${pad(m)}-${pad(d)}`,n=counts[s]||0;
+  out+=`<button data-day="${s}" class="${meSet.has(s)?"me":""} ${s===sel?"sel":""} ${s>t?"future":""}" aria-label="${m}월 ${d}일 ${n}명">${d}${n?`<small>${n}</small>`:""}</button>`}
  $("cal").innerHTML=out;
 }
-
 function streak(dates,t){let n=dayNum(t);if(!dates.has(t))n--;let s=0;while(dates.has(fromNum(n))){s++;n--}return s}
 function renderMates(){
- const t=today(),ppl={};
- for(const e of entries){(ppl[e.key]??={name:e.name,dates:new Set(),verses:0});ppl[e.key].dates.add(e.date);if(e.verse)ppl[e.key].verses++;ppl[e.key].name=e.name}
- const startN=dayNum(plan.start),span=Math.max(1,dayNum(t)-startN+1);
- const rows=Object.values(ppl).map(p=>({...p,total:[...p.dates].filter(d=>d<=t).length,st:streak(p.dates,t)})).sort((a,b)=>b.st-a.st||b.total-a.total);
- $("mates").innerHTML=rows.length?rows.map(p=>`<div class="mate"><div class="nm">${esc(p.name)}</div><div class="st">연속 ${p.st}일 · 총 ${p.total}일 · 성구 ${p.verses}</div><div class="bar"><i style="width:${Math.min(100,p.total/span*100).toFixed(0)}%"></i></div></div>`).join(""):`<div class="empty">출석이 쌓이면 여기에 함께 읽는 사람들이 보여요.</div>`;
+ const t=today(),span=Math.max(1,dayNum(t)-dayNum(plan.start)+1);
+ const rows=members().map(n=>{const ds=new Set(entries.filter(e=>e.name===n&&e.date<=t).map(e=>e.date));return{n,total:ds.size,st:streak(ds,t)}}).sort((a,b)=>b.st-a.st||b.total-a.total);
+ $("mates").innerHTML=rows.map(p=>`<div class="mate"><div class="nm">${esc(p.n)}</div><div class="st">연속 ${p.st}일 · 총 ${p.total}일</div><div class="bar"><i style="width:${Math.min(100,p.total/span*100).toFixed(0)}%"></i></div></div>`).join("");
 }
+function render(){renderHeader();renderNames();renderFeed();renderCal();renderMates()}
 
-function needName(el){if(myName)return false;el.textContent="먼저 위에 이름을 적어 주세요.";$("name").focus();return true}
-function writeErr(el,e){
- const code=e&&e.code;
- if(code==="permission-denied")el.textContent="저장이 거절됐어요. 글이 너무 길지 않은지 확인해 주세요.";
- else if(code==="resource-exhausted")el.textContent="오늘 무료 사용량을 다 썼어요. 내일 다시 해 주세요.";
- else el.textContent="저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.";
-}
-const docId=(d,name)=>d+"~"+hex(name);
+function errText(e){const c=e&&e.code;return c==="permission-denied"?"저장이 거절됐어요. 글이 너무 길지 않은지 확인해 주세요.":c==="resource-exhausted"?"오늘 무료 사용량을 다 썼어요. 내일 다시 해 주세요.":"저장하지 못했어요. 잠시 뒤 다시 해 주세요."}
 
-$("readBtn").addEventListener("click",async()=>{
- const m=$("readMsg");m.textContent="";
- if(needName(m))return;
- if(!db){m.textContent="아직 연결되지 않았어요.";return}
- const me=mine(sel),ref=doc(db,"checks",docId(sel,myName));
- try{
-  if(me){if(me.verse&&!window.__confirmDel){m.textContent="나눈 성구도 함께 지워져요. 한 번 더 누르면 취소돼요.";window.__confirmDel=1;setTimeout(()=>window.__confirmDel=0,4000);return}
-   window.__confirmDel=0;await deleteDoc(ref);m.textContent="출석을 취소했어요."}
-  else{await setDoc(ref,{date:sel,name:myName,key:hex(myName),verse:"",ref:"",note:"",at:Date.now()});m.textContent=`${myName}님, ${chText(chapterOf(sel))} 출석 완료!`}
- }catch(e){writeErr(m,e)}
+$("names").addEventListener("click",e=>{
+ if(e.target.closest("#addChip")){$("addRow").classList.add("show");$("newName").focus();return}
+ const b=e.target.closest("[data-name]");if(!b)return;
+ myName=b.dataset.name;saveLocal();render();
 });
+$("addBtn").addEventListener("click",()=>{const n=$("newName").value.trim().slice(0,20);if(!n)return;if(!members().includes(n))extra.push(n);myName=n;saveLocal();$("newName").value="";$("addRow").classList.remove("show");render()});
+$("newName").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("addBtn").click()}});
 
 $("verseForm").addEventListener("submit",async ev=>{
  ev.preventDefault();const m=$("vmsg");m.textContent="";
- if(needName(m))return;
- if(!db){m.textContent="아직 연결되지 않았어요.";return}
- const verse=$("vtext").value.trim();if(!verse){m.textContent="말씀을 적어 주세요.";return}
+ if(!myName){m.textContent="위에서 내 이름을 먼저 눌러 주세요.";window.scrollTo({top:$("names").offsetTop-80,behavior:"smooth"});return}
+ const verse=$("vtext").value.trim();if(!verse){m.textContent="말씀을 적어 주세요.";$("vtext").focus();return}
  if(sel>today()){m.textContent="아직 오지 않은 날이에요.";return}
+ if(!db){m.textContent="아직 연결되지 않았어요.";return}
  const me=mine(sel);
- try{await setDoc(doc(db,"checks",docId(sel,myName)),{date:sel,name:myName,key:hex(myName),verse,ref:$("vref").value.trim(),note:$("vnote").value.trim(),at:me?.at||Date.now()});
-  $("vtext").value=$("vref").value=$("vnote").value="";m.textContent="나눠 주셔서 고마워요. 출석도 됐어요."}
- catch(e){writeErr(m,e)}
+ try{await setDoc(doc(db,"checks",docId(sel,myName)),{date:sel,name:myName,key:hex(myName),verse,ref:$("vref").value.trim(),note:$("vnote").value.trim(),at:me?.at||Date.now(),likes:me?.likes||[]});
+  $("vtext").value=$("vref").value=$("vnote").value="";m.textContent=me?"고쳤어요.":"출석 완료! 나눠 주셔서 고마워요."}
+ catch(e){m.textContent=errText(e)}
 });
 
-$("cards").addEventListener("click",e=>{const b=e.target.closest("[data-edit]");if(!b)return;const it=entries.find(x=>x.id===b.dataset.edit);if(!it)return;$("vref").value=it.ref||"";$("vtext").value=it.verse||"";$("vnote").value=it.note||"";$("vtext").focus()});
+$("cards").addEventListener("click",async e=>{
+ const lk=e.target.closest("[data-like]"),ed=e.target.closest("[data-edit]"),dl=e.target.closest("[data-del]");
+ if(lk){if(!myName){$("vmsg").textContent="공감하려면 내 이름을 먼저 눌러 주세요.";return}
+  const it=entries.find(x=>x.id===lk.dataset.like);if(!it||!db)return;
+  try{await updateDoc(doc(db,"checks",it.id),{likes:it.likes.includes(myName)?arrayRemove(myName):arrayUnion(myName)})}catch(err){$("vmsg").textContent=errText(err)}}
+ if(ed){const it=entries.find(x=>x.id===ed.dataset.edit);if(!it)return;$("vref").value=it.ref;$("vtext").value=it.verse;$("vnote").value=it.note;$("vtext").focus()}
+ if(dl){if(dl.dataset.sure!=="1"){dl.dataset.sure="1";dl.textContent="정말 지울까요? 한 번 더 누르면 출석도 취소돼요";return}
+  try{await deleteDoc(doc(db,"checks",dl.dataset.del))}catch(err){$("vmsg").textContent=errText(err)}}
+});
+
+$("recBtn").addEventListener("click",async()=>{
+ const m=$("recMsg");m.textContent="";if(!db){m.textContent="아직 연결되지 않았어요.";return}
+ try{if(recs[sel])await deleteDoc(doc(db,"recs",sel));else await setDoc(doc(db,"recs",sel),{date:sel,name:myName,at:Date.now()})}catch(e){m.textContent=errText(e)}
+});
 
 const go=d=>{sel=d;viewMonth=d.slice(0,7);render()};
 $("prev").addEventListener("click",()=>go(fromNum(dayNum(sel)-1)));
@@ -276,29 +308,26 @@ $("goToday").addEventListener("click",()=>go(today()));
 $("cal").addEventListener("click",e=>{const b=e.target.closest("[data-day]");if(b)go(b.dataset.day)});
 const shiftM=k=>{let [y,m]=viewMonth.split("-").map(Number);m+=k;if(m<1){m=12;y--}if(m>12){m=1;y++}viewMonth=`${y}-${pad(m)}`;renderCal()};
 $("mPrev").addEventListener("click",()=>shiftM(-1));$("mNext").addEventListener("click",()=>shiftM(1));
-document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea,select"))return;if(e.key==="ArrowLeft")$("prev").click();if(e.key==="ArrowRight")$("next").click()});
 
 $("copyBtn").addEventListener("click",async()=>{
  const c=chapterOf(sel),list=byDate(sel);
- let t=`📖 ${pretty(sel)} 성서 읽기: ${chText(c)}\n읽은 사람 ${list.length}명${list.length?" ("+list.map(e=>e.name).join(", ")+")":""}`;
- for(const e of list.filter(e=>e.verse))t+=`\n\n${e.name}: "${e.verse}"${e.ref?" ("+c.book+" "+c.ch+":"+e.ref.replace(/절/g,"")+")":""}${e.note?"\n  "+e.note:""}`;
+ let t=`📖 ${pretty(sel)} 성서 읽기: ${chText(c)}\n🎙 녹음: ${recorderOf(sel)}${recs[sel]?" (완료)":""}\n출석 ${list.length}명${list.length?": "+list.map(e=>e.name).join(", "):""}`;
+ for(const e of list)t+=`\n\n${e.name}: "${e.verse}"${e.ref?" ("+c.book+" "+c.ch+":"+e.ref.replace(/절/g,"")+")":""}${e.note?"\n  "+e.note:""}`;
+ t+="\n\n"+location.href.split("#")[0];
  try{await navigator.clipboard.writeText(t);$("copyMsg").textContent="복사했어요. 카톡방에 붙여 넣어 주세요."}catch(err){$("copyMsg").textContent="복사가 막혔어요."}
 });
 
-
-
-let loaded=false;
 render();
-(()=>{
- const timer=setTimeout(()=>{if(!loaded)$("readers").textContent="출석 기록에 아직 연결되지 않았어요. 인터넷 연결을 확인해 주세요."},10000);
- try{db=getFirestore(initializeApp(firebaseConfig))}catch(e){clearTimeout(timer);loaded=true;$("readers").textContent="저장소 설정이 아직 안 됐어요.";return}
- onSnapshot(doc(db,"meta","plan"),s=>{if(s.exists()){const p=s.data();if(p.start&&BOOKS[p.book]&&p.ch>=1){plan={start:String(p.start),book:+p.book,ch:+p.ch};render()}}},()=>{});
+const timer=setTimeout(()=>{if(!loaded)$("status").insertAdjacentHTML("beforebegin",'<p class="msg">출석 기록에 아직 연결되지 않았어요. 인터넷 연결을 확인해 주세요.</p>')},10000);
+try{
+ db=getFirestore(initializeApp(firebaseConfig));
  onSnapshot(collection(db,"checks"),snap=>{
   if(!snap.metadata.fromCache){clearTimeout(timer);loaded=true}
-  entries=snap.docs.map(d=>{const x=d.data()||{};return{id:d.id,date:String(x.date||""),name:String(x.name||""),key:String(x.key||""),verse:String(x.verse||""),ref:String(x.ref||""),note:String(x.note||""),at:+x.at||0}}).filter(e=>e.date&&e.name);
+  entries=snap.docs.map(d=>{const x=d.data()||{};return{id:d.id,date:String(x.date||""),name:String(x.name||""),verse:String(x.verse||""),ref:String(x.ref||""),note:String(x.note||""),at:+x.at||0,likes:Array.isArray(x.likes)?x.likes.map(String):[]}}).filter(e=>e.date&&e.name&&e.verse);
   render();
- },e=>{clearTimeout(timer);loaded=true;$("readers").textContent="출석 기록을 불러오지 못했어요. 페이지를 새로고침해 주세요."});
-})();
+ },()=>{clearTimeout(timer);loaded=true});
+ onSnapshot(collection(db,"recs"),snap=>{recs={};for(const d of snap.docs){const x=d.data();if(x&&x.date)recs[String(x.date)]=String(x.name||"")}renderHeader()},()=>{});
+}catch(e){clearTimeout(timer)}
 }
 </script>
 </body>
