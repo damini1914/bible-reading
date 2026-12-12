@@ -309,7 +309,7 @@ $("addBtn").addEventListener("click",()=>{const n=$("newName").value.trim().slic
 $("newName").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("addBtn").click()}});
 
 function shareText(e){const c=chapterOf(e.date);let ref=e.ref.trim();if(ref&&!ref.includes("장"))ref=c.ch+"장 "+ref;
- return `${c.book} ${ref||c.ch+"장"} : ${e.verse}\n- ${e.name}\n\n${location.href.split("#")[0]}`}
+ return `${c.book} ${ref||c.ch+"장"} : ${e.verse}\n- ${e.name}`}
 $("shareBtn").addEventListener("click",async()=>{const me=mine(sel);if(!me)return;const text=shareText(me),m=$("vmsg");
  if(navigator.share){try{await navigator.share({text});return}catch(err){if(err&&err.name==="AbortError")return}}
  try{await navigator.clipboard.writeText(text);m.textContent="복사했어요. 카톡방에 붙여 넣어 주세요."}catch(err){m.textContent="이 기기에서는 공유가 안 돼요."}
