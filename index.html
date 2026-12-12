@@ -11,55 +11,55 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;
---bg:#1f4fa8;--ink:#ffffff;--mute:rgba(255,255,255,.78);
---wine:#173d85;--wineInk:#ffffff;--gold:#ffd27a;
+--bg:#1b3668;--ink:#ffffff;--mute:rgba(255,255,255,.78);
+--wine:#142a52;--wineInk:#ffffff;--gold:#ffd27a;
 --panel:rgba(255,255,255,.1);--line:rgba(255,255,255,.28);--card:rgba(255,255,255,.08)}
 input,textarea{background:#fff!important;color:#14254a!important}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
 header{background:var(--wine);color:var(--wineInk);padding:18px 0 26px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .brand{font-weight:500;opacity:.85;font-size:15px}
 .nav{display:flex;align-items:center;gap:6px}
 .nav button{background:rgba(255,255,255,.12);color:inherit;border:0;border-radius:10px;min-width:44px;height:44px;font-size:18px;cursor:pointer}
-.nav .day{font-size:15px;min-width:8.5em;text-align:center}
-.today-btn{font-size:14px!important;padding:0 12px}
+.nav .day{font-size:17px;min-width:8.5em;text-align:center}
+.today-btn{font-size:16px!important;padding:0 12px}
 .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end;margin-top:22px}
 @media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}}
-.label{font-size:15px;opacity:.8}
-.today-box{background:#2a62c9;color:#fff;border-radius:18px;padding:18px 20px}
+.label{font-size:17px;opacity:.8}
+.today-box{background:#26498a;color:#fff;border-radius:18px;padding:18px 20px}
 .today-box .prog{background:rgba(255,255,255,.25)}
 .today-box .prog i{background:#fff}
 .today-box h1 a{text-decoration-color:rgba(255,255,255,.6)}
 h1 a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:rgba(243,207,134,.7)}
 h1{font:700 clamp(40px,9vw,64px)/1.05 "Noto Serif KR",serif;margin:6px 0 10px}
-.sub{font-size:14px;opacity:.85}
+.sub{font-size:16px;opacity:.85}
 .prog{height:6px;background:rgba(255,255,255,.18);border-radius:6px;margin-top:10px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--gold)}
 .who-box{margin-bottom:12px}
-.who-box .t{font-size:14px;opacity:.85;margin-bottom:8px}
-.who-box .chip{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff6ee;min-height:40px;padding:0 14px;font-size:15px}
-.who-box .chip.on{background:#fff;color:#1f4fa8;border-color:#fff}
+.who-box .t{font-size:16px;opacity:.85;margin-bottom:8px}
+.who-box .chip{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff6ee;min-height:44px;padding:0 14px;font-size:17px}
+.who-box .chip.on{background:#fff;color:#1b3668;border-color:#fff}
 .who-box .chip .ck{color:#f3cf86}
 .who-box .chip.on .ck{color:#b07a1c}
 .who-box .chip.add{color:rgba(255,246,238,.75)}
 .rec{background:rgba(255,255,255,.09);border-radius:16px;padding:16px}
-.rec .t{font-size:14px;opacity:.85}
+.rec .t{font-size:16px;opacity:.85}
 .rec .who{font:700 28px/1.2 "Noto Serif KR",serif;margin:4px 0 6px}
 .rec .st{font-size:15px}
 .rec .st.ok{color:#f3cf86;font-weight:700}
-.rec .next{font-size:13px;opacity:.75;margin-top:8px}
-button.recbtn{width:100%;margin-top:10px;min-height:48px;border:0;border-radius:12px;background:var(--gold);color:#1e1206;font:700 16px "Noto Sans KR",sans-serif;cursor:pointer}
-button.recbtn.done{background:#fff;color:#1f4fa8}
-input,textarea{font:inherit;font-size:16px;width:100%;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 12px;min-height:44px}
+.rec .next{font-size:17px;opacity:.75;margin-top:8px}
+button.recbtn{width:100%;margin-top:10px;min-height:48px;border:0;border-radius:12px;background:var(--gold);color:#1e1206;font:700 18px "Noto Sans KR",sans-serif;cursor:pointer}
+button.recbtn.done{background:#fff;color:#1b3668}
+input,textarea{font:inherit;font-size:18px;width:100%;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 12px;min-height:44px}
 textarea{resize:vertical;min-height:90px}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.msg{font-size:14px;margin-top:6px;min-height:1.2em}
+.msg{font-size:16px;margin-top:6px;min-height:1.2em}
 section{padding:28px 0 6px}
-h2{font:700 22px/1.25 "Noto Serif KR",serif;margin:0 0 12px}
+h2{font:700 25px/1.25 "Noto Serif KR",serif;margin:0 0 12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 16px "Noto Sans KR",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 17px "Noto Sans KR",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .chip.on{background:var(--wine);border-color:var(--wine);color:var(--wineInk)}
 .chip .ck{color:var(--gold);font-weight:700}
 .chip.on .ck{color:#f3cf86}
@@ -71,28 +71,28 @@ h2{font:700 22px/1.25 "Noto Serif KR",serif;margin:0 0 12px}
 @media(max-width:780px){.grid2{grid-template-columns:minmax(0,1fr)}}
 form.verse{background:var(--panel);border-radius:16px;padding:16px;display:grid;gap:10px;align-content:start}
 .row{display:grid;grid-template-columns:5em minmax(0,1fr);gap:10px;align-items:center}
-.row span{font-size:14px;color:var(--mute)}
-.fl{font-size:14px;color:var(--mute);margin-bottom:-6px}
-.card .v{margin:0;font:600 18px/1.6 "Noto Serif KR",serif;white-space:pre-wrap}
+.row span{font-size:16px;color:var(--mute)}
+.fl{font-size:16px;color:var(--mute);margin-bottom:-6px}
+.card .v{margin:0;font:600 20px/1.65 "Noto Serif KR",serif;white-space:pre-wrap}
 .card .v b{color:var(--gold)}
 .me-line{font-size:15px}
 .me-line b{color:var(--gold)}
-.btn{min-height:48px;border:0;border-radius:12px;background:#ffd27a;color:#14254a;font:700 16px "Noto Sans KR",sans-serif;cursor:pointer;padding:0 16px}
+.btn{min-height:52px;border:0;border-radius:12px;background:#ffd27a;color:#14254a;font:700 18px "Noto Sans KR",sans-serif;cursor:pointer;padding:0 16px}
 .cards{display:grid;gap:12px}
 .card{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px}
 .card q{display:block;font:600 18px/1.6 "Noto Serif KR",serif;quotes:none;white-space:pre-wrap}
-.card .ref{color:var(--gold);font-weight:700;font-size:14px;margin-bottom:4px}
-.card .note{margin-top:6px;color:var(--mute);font-size:15px;white-space:pre-wrap}
+.card .ref{color:var(--gold);font-weight:700;font-size:16px;margin-bottom:4px}
+.card .note{margin-top:6px;color:var(--mute);font-size:17px;white-space:pre-wrap}
 .card .foot{margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .card .foot b{font-weight:700}
-.heart{min-height:40px;min-width:56px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:15px;padding:0 12px}
+.heart{min-height:40px;min-width:56px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:17px;padding:0 12px}
 .heart.on{background:rgba(255,255,255,.2);border-color:#ff8fa0}
 .heart[title]{cursor:pointer}
-.likers{font-size:13px;color:var(--mute)}
-.link{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:14px;padding:6px 4px;min-height:36px}
+.likers{font-size:17px;color:var(--mute)}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:16px;padding:6px 4px;min-height:36px}
 .empty{color:var(--mute);background:var(--panel);border-radius:14px;padding:18px}
 .status{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
-.status div{border-radius:12px;padding:10px 12px;background:var(--panel);font-size:15px;display:flex;justify-content:space-between;gap:6px}
+.status div{border-radius:12px;padding:10px 12px;background:var(--panel);font-size:17px;display:flex;justify-content:space-between;gap:6px}
 .status div.ok{background:rgba(255,210,122,.25)}
 .status small{color:var(--mute)}
 .status div.ok small{color:var(--gold);font-weight:700}
@@ -100,15 +100,15 @@ form.verse{background:var(--panel);border-radius:16px;padding:16px;display:grid;
 .days button{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:2px 10px;text-align:start;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:10px 12px;cursor:pointer;font:inherit;width:100%}
 .days button.sel{outline:3px solid var(--gold);outline-offset:1px}
 .days .dt{font-weight:700;grid-row:span 2}
-.days .ch{font-size:14px;color:var(--mute)}
+.days .ch{font-size:16px;color:var(--mute)}
 .days .nm{font-size:15px}
 .days .nm em{font-style:normal;color:var(--mute)}
 .days .cnt{color:var(--gold);font-weight:700}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.cal .h{font-size:13px;color:var(--mute);text-align:center}
-.cal button{min-height:64px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:4px 2px;gap:1px;font:inherit}
-.cal .d{font-size:14px;font-weight:700;line-height:1.3}
-.cal .n{font-size:12px;line-height:1.25;color:#1f4fa8;font-weight:500;white-space:nowrap}
+.cal .h{font-size:17px;color:var(--mute);text-align:center}
+.cal button{min-height:70px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:4px 2px;gap:1px;font:inherit}
+.cal .d{font-size:16px;font-weight:700;line-height:1.3}
+.cal .n{font-size:13px;line-height:1.25;color:#1f4fa8;font-weight:500;white-space:nowrap}
 .cal .n{color:#ffd27a!important}
 .cal button.me{border-color:#ffd27a;background:rgba(255,210,122,.18)}
 .cal button.sel{outline:3px solid var(--gold);outline-offset:1px}
@@ -117,11 +117,11 @@ form.verse{background:var(--panel);border-radius:16px;padding:16px;display:grid;
 .calhead button{background:var(--panel);border:0;border-radius:10px;min-width:44px;height:44px;cursor:pointer;color:var(--ink);font-size:18px}
 .mate{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .mate .nm{font-weight:700}
-.mate .st{font-size:14px;color:var(--mute);text-align:end}
+.mate .st{font-size:16px;color:var(--mute);text-align:end}
 .bar{grid-column:1/-1;height:8px;background:var(--panel);border-radius:6px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--gold)}
 .share{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
-footer{color:var(--mute);font-size:13px;padding:24px 0 40px}
+footer{color:var(--mute);font-size:17px;padding:24px 0 40px}
 </style>
 </head>
 <body>
