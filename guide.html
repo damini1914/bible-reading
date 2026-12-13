@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>출석부 사용 안내</title>
+<meta name="claude:search" content="하루 한 장 성서 읽기 출석부를 처음 쓰는 사람을 위한 휴대폰용 사용 안내서. 이름 누르기, 오늘 범위 읽기, 성구 올려 출석하기, 공감, 녹음 완료 표시를 단계별로 보여 준다. 짙은 남색 바탕에 금색 강조, 실제 버튼 모양을 그대로 그린 단계 카드.">
+<meta name="description" content="하루 한 장 성서 읽기 출석부, 이렇게 써요.">
+<meta property="og:title" content="출석부 사용 안내">
+<meta property="og:description" content="하루 한 장 성서 읽기 출석부, 이렇게 써요.">
+<meta property="og:image" content="https://damini1914.github.io/bible-reading/og.png">
+<meta name="theme-color" content="#1b3668">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b3668;--deep:#142a52;--ink:#fff;--mute:rgba(255,255,255,.8);--gold:#ffd27a;--line:rgba(255,255,255,.25);--card:rgba(255,255,255,.08)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+header{background:var(--deep);padding:34px 0 30px}
+h1{font:700 clamp(32px,8vw,44px)/1.15 "Noto Serif KR",serif;margin:6px 0 12px}
+.brand{font-size:15px;opacity:.8}
+.lead{color:var(--mute);margin:0 0 20px}
+a.go{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:14px;background:var(--gold);color:#14254a;font-weight:700;font-size:19px;text-decoration:none}
+a.go:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0 0;padding:0;list-style:none;text-align:center;font-size:15px}
+.sum li{background:rgba(255,255,255,.1);border-radius:12px;padding:12px 6px}
+.sum b{display:block;font-size:22px;color:var(--gold)}
+h2{font-size:24px;margin:38px 0 14px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:20px 0;border-top:1px solid var(--line)}
+.n{width:44px;height:44px;border-radius:50%;background:var(--gold);color:#14254a;font-weight:700;font-size:20px;display:grid;place-items:center}
+.step h3{margin:4px 0 6px;font-size:20px}
+.step p{margin:0 0 10px;color:var(--mute)}
+.mock{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.b{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:rgba(255,255,255,.14);font-size:16px;color:#fff}
+.b.on{background:var(--gold);color:#14254a;font-weight:700}
+.b.dash{background:none;border:1.5px dashed var(--line)}
+.field{background:#fff;color:#14254a;border-radius:10px;padding:8px 12px;font-size:16px;width:100%}
+.field small{display:block;color:#5a6785;font-size:13px}
+.verse{background:var(--card);border-radius:12px;padding:12px 14px;font-size:16px;width:100%}
+.verse .f{display:flex;justify-content:space-between;margin-top:6px;color:var(--mute)}
+.tip{background:rgba(255,210,122,.14);border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px;font-size:16px;margin:8px 0 0}
+dl{margin:0}
+dt{font-weight:700;margin-top:18px}
+dd{margin:4px 0 0;color:var(--mute)}
+footer{margin:44px 0 0;padding:26px 0 40px;background:var(--deep);text-align:center;font-size:15px;color:var(--mute)}
+footer a.go{margin:0 auto 14px;max-width:420px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand">하루 한 장 성서 읽기</div>
+<h1>출석부, 이렇게 써요</h1>
+<p class="lead">로그인도, 앱 설치도 필요 없어요. 링크를 열고 내 이름만 누르면 돼요.</p>
+<a class="go" href="https://damini1914.github.io/bible-reading/">출석부 열기</a>
+<ul class="sum"><li><b>①</b>이름 누르기</li><li><b>②</b>오늘 한 장 읽기</li><li><b>③</b>성구 올리기 = 출석</li></ul>
+</div></header>
+
+<main class="wrap">
+<h2>매일 하는 일</h2>
+
+<div class="step"><div class="n">1</div><div>
+<h3>내 이름을 눌러요</h3>
+<p>맨 위 <b>"나는 누구인가요?"</b>에서 내 이름 버튼을 눌러요. 한 번 누르면 그 휴대폰이 기억해서 다음부터는 안 눌러도 돼요.</p>
+<div class="mock"><span class="b">고아라</span><span class="b on">김다미</span><span class="b">김선민</span><span class="b dash">+ 새 사람</span></div>
+<div class="tip">이름이 없으면 <b>+ 새 사람</b>을 눌러 추가해요. 다른 사람 이름은 누르지 말아 주세요.</div>
+</div></div>
+
+<div class="step"><div class="n">2</div><div>
+<h3>오늘 읽을 범위를 읽어요</h3>
+<p><b>"오늘 읽을 범위"</b>에 오늘의 한 장이 나와요. 장 이름을 누르면 성경 본문이 바로 열려요.</p>
+</div></div>
+
+<div class="step"><div class="n">3</div><div>
+<h3>마음에 남은 성구를 올려요</h3>
+<p>아래 <b>"오늘의 성구"</b>에 몇 장 몇 절과 말씀을 적고 <b>성구 올리고 출석하기</b>를 누르면 끝! 성구를 올리는 게 곧 출석이에요.</p>
+<div class="mock" style="flex-direction:column">
+<div class="field"><small>몇 장 몇 절</small>7:31</div>
+<div class="field"><small>성구</small>이 세상의 외형은 지나감이니라</div>
+<span class="b on" style="align-self:flex-start">성구 올리고 출석하기</span></div>
+<div class="tip"><b>7:31</b>처럼 적어도 <b>7장 31절</b>로 알아서 바꿔 줘요.</div>
+</div></div>
+
+<div class="step"><div class="n">4</div><div>
+<h3>다른 분 성구에 ❤️ 공감해요</h3>
+<p>올라온 성구 아래 🤍를 누르면 ❤️로 바뀌어요. 다시 누르면 취소돼요. 누가 공감했는지도 함께 보여요.</p>
+<div class="verse"><b>7장 31절 :</b> 이 세상의 외형은 지나감이니라<div class="f"><b style="color:#fff">김다미</b><span>❤️ 3</span></div></div>
+</div></div>
+
+<h2>녹음 담당인 날</h2>
+<div class="step"><div class="n">🎙</div><div>
+<h3>녹음은 카톡방에, 완료 표시는 출석부에</h3>
+<p><b>"오늘 녹음 담당"</b>에 내 이름이 보이는 날이에요. 녹음 파일은 늘 하던 대로 카톡방에 올리고, 출석부에서 <b>녹음 올렸어요</b>를 눌러 주세요.</p>
+<div class="mock"><span class="b on">녹음 올렸어요</span></div>
+<div class="tip">순서는 고아라 → 고신우 → 김효린 → 김다미 → 김선민 → 고은우, 매일 한 사람씩 돌아가요. 못 한 날이 있으면 <b>보충 녹음 필요</b> 알림과 함께 <b>보충 녹음 올렸어요</b> 버튼이 생겨요.</div>
+</div></div>
+
+<h2>알아 두면 좋아요</h2>
+<dl>
+<dt>어제 출석을 못 했어요.</dt>
+<dd>위쪽 ◀ 버튼으로 그날로 가서 성구를 올리면 그날 출석으로 기록돼요. 내일 이후 날짜에는 아직 올릴 수 없어요.</dd>
+<dt>성구를 잘못 올렸어요.</dt>
+<dd>내 성구 옆 <b>고치기</b>로 바꿀 수 있어요. <b>지우기</b>를 누르면 그날 출석도 함께 취소돼요.</dd>
+<dt>누가 읽었는지 보고 싶어요.</dt>
+<dd>아래 <b>출석 달력</b>에 날짜마다 성구를 올린 사람이 보여요. 날짜를 누르면 그날 성구로 이동해요.</dd>
+<dt>카톡방에도 나누고 싶어요.</dt>
+<dd><b>카톡방에 알리기</b>를 누르면 오늘의 픽이 복사(또는 공유)돼요. 카톡방에 붙여 넣으면 돼요.</dd>
+<dt>다른 휴대폰이나 컴퓨터로 들어갔어요.</dt>
+<dd>새 기기에서는 내 이름을 한 번만 다시 눌러 주세요. 기록은 그대로 있어요.</dd>
+<dt>매번 링크 찾기가 번거로워요.</dt>
+<dd>출석부를 연 뒤 브라우저 메뉴에서 <b>홈 화면에 추가</b>를 누르면 앱처럼 바로 열 수 있어요.</dd>
+</dl>
+</main>
+
+<footer><div class="wrap">
+<a class="go" href="https://damini1914.github.io/bible-reading/">출석부 열기</a>
+오늘도 한 장, 함께 읽어요.
+</div></footer>
+</body>
+</html>
